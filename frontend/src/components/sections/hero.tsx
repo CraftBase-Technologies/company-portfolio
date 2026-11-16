@@ -5,17 +5,33 @@ export function Hero() {
         <div>
           <p className="eyebrow">Independent creative studio · Est. 2016</p>
           <h1>
-            Good ideas,
+            We turn
+            <span aria-label="Ideas" className="word-rotator" role="img">
+              <span className="word-rotator__word word-rotator__word--ideas">
+                Ideas
+              </span>
+              <span className="word-rotator__word word-rotator__word--solutions">
+                Solutions
+              </span>
+              <span className="word-rotator__word word-rotator__word--innovation">
+                Innovation
+              </span>
+            </span>
             <br />
-            <span>made matter.</span>
+            into reality.
           </h1>
           <p className="hero-copy">
             We help ambitious teams turn complex challenges into clear,
-            memorable digital experiences.
+            memorable digital experiences that grow with your business.
           </p>
-          <a className="text-link" href="#work">
-            Explore our work <span aria-hidden="true">↘</span>
-          </a>
+          <div className="hero-actions">
+            <a className="primary-btn" href="#projects">
+              Explore our work
+            </a>
+            <a className="secondary-btn" href="#contact">
+              Book a call
+            </a>
+          </div>
         </div>
         <div aria-label="Abstract Northstar illustration" className="hero-art" role="img">
           <div className="orbit" />

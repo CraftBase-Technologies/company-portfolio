@@ -2,7 +2,7 @@ import { projects } from "@/data/projects";
 
 export function Projects() {
   return (
-    <section className="section projects-section" id="work">
+    <section className="section projects-section" id="projects">
       <div className="container">
         <div className="projects-header">
           <div>
