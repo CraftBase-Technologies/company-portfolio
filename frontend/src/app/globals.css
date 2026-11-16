@@ -206,11 +206,13 @@ a {
 .word-rotator__word {
   grid-area: 1 / 1;
   display: inline-block;
+  justify-self: start;
+  width: max-content;
   padding: 0.08em 0.2em 0.12em;
   border-radius: 0.2em;
   opacity: 0;
   white-space: nowrap;
-  animation: word-cycle 6s cubic-bezier(0.2, 0.75, 0.25, 1) infinite both;
+  animation: word-cycle 6s linear infinite both;
 }
 
 .word-rotator__word--ideas {
@@ -234,22 +236,16 @@ a {
 @keyframes word-cycle {
   0% {
     opacity: 0;
-    filter: blur(8px);
-    transform: translateY(0.28em) scale(0.96);
   }
 
   4%,
-  27% {
+  30% {
     opacity: 1;
-    filter: blur(0);
-    transform: translateY(0) scale(1);
   }
 
-  31%,
+  36%,
   100% {
     opacity: 0;
-    filter: blur(8px);
-    transform: translateY(-0.2em) scale(1.02);
   }
 }
 
@@ -721,7 +717,5 @@ a {
   .word-rotator__word--ideas {
     animation: none;
     opacity: 1;
-    filter: none;
-    transform: none;
   }
 }
