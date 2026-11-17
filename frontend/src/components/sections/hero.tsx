@@ -1,9 +1,10 @@
+import { HeroInteractiveArt } from "@/components/sections/hero-interactive-art";
+
 export function Hero() {
   return (
     <section className="hero">
       <div className="container hero-grid">
         <div>
-          <p className="eyebrow">Independent creative studio · Est. 2016</p>
           <h1>
             We turn
             <span aria-label="Ideas" className="word-rotator" role="img">
@@ -33,13 +34,7 @@ export function Hero() {
             </a>
           </div>
         </div>
-        <div aria-label="Abstract Northstar illustration" className="hero-art" role="img">
-          <div className="orbit" />
-          <span aria-hidden="true" className="art-star">
-            ✳
-          </span>
-          <span className="art-caption">Find your north</span>
-        </div>
+        <HeroInteractiveArt />
       </div>
     </section>
   );
