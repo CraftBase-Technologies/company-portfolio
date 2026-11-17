@@ -81,8 +81,8 @@ a {
   left: 0;
   width: 100%;
   padding: 18px 0;
-  background: rgba(247, 247, 244, 0.8);
-  backdrop-filter: blur(12px);
+  margin-bottom: -124px;
+  background: transparent;
 }
 
 .header-inner {
@@ -94,7 +94,9 @@ a {
   padding: 8px 18px 8px 22px;
   border: 1px solid rgba(23, 24, 21, 0.08);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.34);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
   box-shadow: 0 18px 40px rgba(23, 24, 21, 0.05);
 }
 
@@ -171,9 +173,14 @@ a {
 
 .hero {
   display: flex;
-  min-height: 740px;
+  min-height: max(740px, 100vh);
+  min-height: max(740px, 100svh);
   align-items: center;
   padding: 140px 0 100px;
+  background:
+    radial-gradient(ellipse 32rem 24rem at 10% 15%, rgba(30, 160, 68, 0.075), transparent 72%),
+    radial-gradient(ellipse 34rem 28rem at 92% 36%, rgba(0, 105, 63, 0.055), transparent 72%),
+    radial-gradient(ellipse 38rem 24rem at 52% 100%, rgba(168, 215, 180, 0.11), transparent 74%);
 }
 
 .hero-grid {
@@ -599,6 +606,7 @@ a {
 
   .site-header {
     padding: 14px 0;
+    margin-bottom: -102px;
   }
 
   .header-inner {
@@ -616,7 +624,8 @@ a {
   }
 
   .hero {
-    min-height: unset;
+    min-height: max(600px, 100vh);
+    min-height: max(600px, 100svh);
     padding: 130px 0 70px;
   }
 
