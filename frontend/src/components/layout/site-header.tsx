@@ -4,13 +4,14 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <a aria-label="Northstar Studio home" className="brand" href="#">
+        <a aria-label="CraftBase Technologies home" className="brand" href="#">
           <Image
-            alt="Northstar Studio logo"
+            alt="CraftBase Technologies logo"
             className="brand-logo"
-            height={44}
+            height={70}
+            priority
             src="/images/company_logo.png"
-            width={200}
+            width={128}
           />
         </a>
         <nav aria-label="Main navigation" className="site-nav">

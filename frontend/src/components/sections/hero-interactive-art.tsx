@@ -17,8 +17,11 @@ export function HeroInteractiveArt() {
     const container: HTMLDivElement = mountedContainer;
 
     const scene = new THREE.Scene();
+    const baseDistance = 8.8;
+    const minAspect = 1.08;
+
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-    camera.position.set(0, 0, 9.5);
+    camera.position.set(0, 0, baseDistance);
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
@@ -149,8 +152,13 @@ export function HeroInteractiveArt() {
         return;
       }
 
-      camera.aspect = width / height;
+      const aspect = width / height;
+      camera.aspect = aspect;
+
+      // Maintain safe horizontal clearance so rotating 3D cubes never crop on narrow/tall viewports
+      camera.position.z = aspect < minAspect ? baseDistance * (minAspect / aspect) : baseDistance;
       camera.updateProjectionMatrix();
+
       renderer.setSize(width, height, false);
       renderAtCurrentRotation();
     }
