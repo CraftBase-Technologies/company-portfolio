@@ -182,9 +182,11 @@ a {
   align-items: center;
   padding: 140px 0 100px;
   background:
-    radial-gradient(ellipse 32rem 24rem at 10% 15%, rgba(30, 160, 68, 0.075), transparent 72%),
-    radial-gradient(ellipse 34rem 28rem at 92% 36%, rgba(0, 105, 63, 0.055), transparent 72%),
-    radial-gradient(ellipse 38rem 24rem at 52% 100%, rgba(168, 215, 180, 0.11), transparent 74%);
+    radial-gradient(ellipse 38rem 30rem at 10% 16%, rgba(30, 160, 68, 0.16), transparent 70%),
+    radial-gradient(ellipse 44rem 36rem at 88% 38%, rgba(0, 105, 63, 0.15), transparent 70%),
+    radial-gradient(circle 26rem at 76% 28%, rgba(139, 240, 173, 0.20), transparent 66%),
+    radial-gradient(ellipse 34rem 24rem at 26% 82%, rgba(20, 122, 78, 0.14), transparent 70%),
+    radial-gradient(ellipse 46rem 28rem at 50% 100%, rgba(168, 215, 180, 0.22), transparent 72%);
 }
 
 .hero .container {
@@ -312,7 +314,7 @@ a {
   position: relative;
   display: grid;
   width: 100%;
-  min-height: clamp(480px, 54vh, 600px);
+  min-height: clamp(560px, 64vh, 720px);
   place-items: center;
   overflow: hidden;
 }
@@ -651,7 +653,7 @@ a {
   }
 
   .hero-art {
-    min-height: 380px;
+    min-height: 450px;
   }
 
   .about-grid {
