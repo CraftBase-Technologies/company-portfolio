@@ -15,9 +15,9 @@ export default function Home() {
       <main>
         <Hero />
         <TrustedCompanies />
+        <Services />
         <About />
         <Projects />
-        <Services />
         <Pricing />
         <Contact />
       </main>
