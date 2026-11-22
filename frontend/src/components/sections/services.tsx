@@ -82,6 +82,7 @@ const services = [
 
 export function Services() {
   const [activeServiceIndex, setActiveServiceIndex] = useState(1);
+  const [screenAnimationKey, setScreenAnimationKey] = useState(0);
   const activeService = services[activeServiceIndex];
 
   return (
@@ -112,7 +113,10 @@ export function Services() {
                 <button
                   aria-pressed={index === activeServiceIndex}
                   className="service-list__button"
-                  onClick={() => setActiveServiceIndex(index)}
+                  onClick={() => {
+                    setActiveServiceIndex(index);
+                    setScreenAnimationKey((key) => key + 1);
+                  }}
                   type="button"
                 >
                   <span className="service-list__number">
@@ -137,7 +141,15 @@ export function Services() {
             <a className="services-card__link" href="#contact">
               See more <span aria-hidden="true">→</span>
             </a>
-            <div className="services-card__visual" aria-hidden="true">
+            <div
+              aria-hidden="true"
+              className={
+                screenAnimationKey
+                  ? "services-card__visual services-card__visual--animate"
+                  : "services-card__visual"
+              }
+              key={screenAnimationKey}
+            >
               <div className="services-card__window">
                 <span className="services-card__window-dots" />
                 <span className="services-card__window-line" />
