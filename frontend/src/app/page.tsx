@@ -6,6 +6,7 @@ import { Projects } from "@/components/sections/projects";
 import { Services } from "@/components/sections/services";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { TrustedCompanies } from "@/components/sections/trusted-companies";
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
       <SiteHeader />
       <main>
         <Hero />
+        <TrustedCompanies />
         <About />
         <Projects />
         <Services />
