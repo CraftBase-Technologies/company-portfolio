@@ -30,8 +30,9 @@ export function TrustedCompanies() {
                           <Image
                             src="/images/company_logo.png"
                             alt=""
-                            width={30}
-                            height={30}
+                            className="trusted-company__craftbase-logo"
+                            width={32}
+                            height={11}
                           />
                         </span>
                         <span>CraftBase</span>
