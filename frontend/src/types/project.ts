@@ -1,6 +1,12 @@
 export type Project = {
+  id: string;
   name: string;
-  category: string;
-  monogram: string;
-  color: "lime" | "blue" | "peach" | "lavender";
+  eyebrow: string;
+  title: string;
+  description: string;
+  tags: string[];
+  caseStudyUrl: string;
+  liveUrl: string;
+  displayUrl: string;
+  image: string;
 };
