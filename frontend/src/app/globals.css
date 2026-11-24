@@ -560,10 +560,24 @@ a {
   background: #10110f;
   color: #cfe45b;
   transform: translateY(-2px);
-  box-shadow:
-    0 8px 24px rgba(16, 17, 15, 0.32),
-    0 0 18px rgba(207, 228, 91, 0.72),
-    0 0 36px rgba(207, 228, 91, 0.42);
+  animation: trusted-button-glow 2s ease-in-out infinite;
+}
+
+@keyframes trusted-button-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 8px 24px rgba(16, 17, 15, 0.32),
+      0 0 12px rgba(207, 228, 91, 0.48),
+      0 0 24px rgba(207, 228, 91, 0.24);
+  }
+
+  50% {
+    box-shadow:
+      0 8px 24px rgba(16, 17, 15, 0.32),
+      0 0 20px rgba(207, 228, 91, 0.82),
+      0 0 40px rgba(207, 228, 91, 0.52);
+  }
 }
 
 /* Right Column: Conveyor Rows of White Logo Cards */
@@ -2145,6 +2159,11 @@ a {
   }
 
   .trusted-companies-marquee-track {
+    animation: none;
+  }
+
+  .trusted-companies-btn:hover,
+  .trusted-companies-btn:focus-visible {
     animation: none;
   }
 
