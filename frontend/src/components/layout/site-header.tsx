@@ -40,8 +40,6 @@ export function SiteHeader() {
           <a href="#about" onClick={() => setIsMenuOpen(false)}>About</a>
           <a href="#services" onClick={() => setIsMenuOpen(false)}>Services</a>
           <a href="#projects" onClick={() => setIsMenuOpen(false)}>Projects</a>
-          <a href="#pricing" onClick={() => setIsMenuOpen(false)}>Pricing</a>
-          <a href="#contact" onClick={() => setIsMenuOpen(false)}>Contact</a>
           <a className="nav-cta" href="#contact" onClick={() => setIsMenuOpen(false)}>
             Let&apos;s talk <span aria-hidden="true">↗</span>
           </a>

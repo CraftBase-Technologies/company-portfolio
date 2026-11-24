@@ -214,7 +214,7 @@ export function TrustedCompanies() {
             </div>
 
             <h2 className="trusted-companies-heading">
-              Let's Build Solutions
+              Let&apos;s Build Solutions
               That Matter
             </h2>
 

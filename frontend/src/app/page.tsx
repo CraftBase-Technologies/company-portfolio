@@ -1,7 +1,7 @@
 import { About } from "@/components/sections/about";
 import { Contact } from "@/components/sections/contact";
+import { FAQ } from "@/components/sections/faq";
 import { Hero } from "@/components/sections/hero";
-import { Pricing } from "@/components/sections/pricing";
 import { Projects } from "@/components/sections/projects";
 import { Services } from "@/components/sections/services";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -18,7 +18,7 @@ export default function Home() {
         <About />
         <Projects />
         <TrustedCompanies />
-        <Pricing />
+        <FAQ />
         <Contact />
       </main>
       <SiteFooter />
