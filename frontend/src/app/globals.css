@@ -482,136 +482,322 @@ a {
   animation-delay: -4s;
 }
 
-.trusted-companies {
+/* Trusted Companies / Partners Section */
+.trusted-companies-section {
+  background: #f8fbef;
+  padding: 96px 0;
   overflow: hidden;
-  padding: 24px 0 12px;
-  border-top: 1px solid rgba(23, 24, 21, 0.08);
-  border-bottom: 1px solid rgba(23, 24, 21, 0.08);
-  background: rgba(255, 255, 255, 0.48);
+  border-top: 1px solid rgba(23, 24, 21, 0.06);
+  border-bottom: 1px solid rgba(23, 24, 21, 0.06);
 }
 
-.trusted-companies__inner {
-  display: flex;
+.trusted-companies-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 390px) 1fr;
+  gap: clamp(48px, 6vw, 88px);
+  align-items: center;
   width: 100%;
-  min-height: 132px;
+}
+
+/* Left Column: Callout */
+.trusted-companies-callout {
+  display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  z-index: 2;
+}
+
+.trusted-companies-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #84a951;
+  color: #436a1e;
+  background: rgba(132, 169, 81, 0.08);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 22px;
+}
+
+.badge-asterisk {
+  color: #558327;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.trusted-companies-heading {
+  margin: 0 0 28px 0;
+  font-family: "Plus Jakarta Sans", "Manrope", sans-serif;
+  font-size: clamp(2.2rem, 3.8vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  color: #101a0b;
+}
+
+.trusted-companies-btn {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto;
-  gap: 18px;
+  padding: 13px 28px;
+  border-radius: 999px;
+  background: #101a0b;
+  color: #d8ef8c;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(16, 26, 11, 0.15);
 }
 
-.trusted-companies__label {
-  flex: 0 0 auto;
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.88rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.trusted-companies-btn:hover {
+  background: #1b5e3f;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(27, 94, 63, 0.25);
 }
 
-.trusted-companies__viewport {
-  width: 100%;
-  min-width: 0;
-  flex: 1;
+/* Right Column: Conveyor Rows of White Logo Cards */
+.trusted-companies-grid-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: calc(100% + clamp(40px, 16vw, 360px));
+  margin-right: calc(-1 * clamp(40px, 16vw, 360px));
+  padding-left: clamp(16px, 3vw, 48px);
   overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  position: relative;
+  mask-image: linear-gradient(to right, black 84%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, black 84%, transparent 100%);
 }
 
-.trusted-companies__track,
-.trusted-companies__copy {
+.trusted-companies-row {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  user-select: none;
+}
+
+.trusted-companies-marquee-track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  animation: partnerScroll 28s linear infinite;
+}
+
+.trusted-companies-marquee-track--reverse {
+  animation: partnerScrollReverse 32s linear infinite;
+}
+
+.trusted-companies-row--3 .trusted-companies-marquee-track {
+  animation: partnerScroll 30s linear infinite -8s;
+}
+
+.partner-card {
   display: flex;
   align-items: center;
-  width: max-content;
-}
-
-.trusted-companies__track {
-  animation: trusted-logo-scroll 26s linear infinite;
-}
-
-.trusted-companies__viewport:hover .trusted-companies__track {
-  animation-play-state: paused;
-}
-
-.trusted-companies__copy {
-  flex-shrink: 0;
-  gap: 46px;
-  padding-right: 46px;
-}
-
-.trusted-company {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 10px;
-  color: #4e514a;
-  font-family: "Manrope", sans-serif;
-  font-size: 1rem;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  white-space: nowrap;
-}
-
-.trusted-company__monogram,
-.trusted-company__craftbase-mark {
-  display: inline-flex;
-  width: 30px;
-  height: 30px;
-  flex: 0 0 30px;
-  align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  background: #e7e9df;
-  color: #4f5348;
-  font-size: 0.68rem;
-  letter-spacing: -0.05em;
+  background: #ffffff;
+  border-radius: 12px;
+  min-width: 154px;
+  height: 56px;
+  padding: 0 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  cursor: default;
+  flex-shrink: 0;
 }
 
-.trusted-company__monogram--northstar {
-  background: #dceadf;
-  color: var(--accent);
+/* Individual Partner Logos */
+.partner-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.partner-text {
+  font-family: "Plus Jakarta Sans", "Manrope", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.partner-text--kahf {
+  color: #5b21b6;
   font-size: 1.05rem;
+  font-weight: 800;
 }
 
-.trusted-company__monogram--form-field {
-  border-radius: 8px;
-  background: #dfe7c1;
+.partner-text--usarion {
+  color: #0f172a;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
-.trusted-company__monogram--common-ground {
-  background: #d6e2ea;
-  border-radius: 8px;
+.usarion-i {
+  color: #ef4444;
+  position: relative;
+  font-weight: 800;
 }
 
-.trusted-company__monogram--sunday-supply {
-  background: #eadbd1;
-  border-radius: 8px;
+.partner-text--genie {
+  color: #0369a1;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
 }
 
-.trusted-company__monogram--openhouse {
-  background: #ddd7e8;
-  border-radius: 8px;
+.partner-text--nural {
+  color: #1e1b4b;
+  font-weight: 800;
+  font-size: 1rem;
 }
 
-.trusted-company__craftbase-mark {
-  overflow: hidden;
-  background: transparent;
+.partner-text--doctime {
+  color: #1e3a8a;
+  font-size: 0.96rem;
 }
 
-.trusted-company__craftbase-logo {
-  width: 30px;
-  height: auto;
+.partner-text--doctime strong {
+  color: #2563eb;
+  font-weight: 800;
 }
 
-@keyframes trusted-logo-scroll {
+.partner-text--tenbyte {
+  color: #0f172a;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.tenbyte-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.dot--orange {
+  background: #f97316;
+}
+
+.dot--cyan {
+  background: #06b6d4;
+}
+
+.partner-text--reestify {
+  color: #1c1917;
+  font-family: "Manrope", serif;
+  font-size: 0.98rem;
+  font-weight: 800;
+}
+
+.partner-text--texon {
+  color: #2563eb;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.partner-text--filllo {
+  color: #1e293b;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.partner-text--gotipath {
+  color: #0f172a;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.gotipath-bracket {
+  color: #ef4444;
+  font-weight: 900;
+  margin-left: 2px;
+}
+
+.partner-text--dps {
+  color: #0f172a;
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+.partner-text--legalo {
+  color: #1e3a8a;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+.legalo-accent {
+  color: #dc2626;
+}
+
+@keyframes partnerScroll {
   from {
     transform: translateX(0);
   }
-
   to {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes partnerScrollReverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Responsive for Partners */
+@media (max-width: 960px) {
+  .trusted-companies-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .trusted-companies-callout {
+    align-items: center;
+    text-align: center;
+  }
+
+  .trusted-companies-grid-wrap {
+    width: 100%;
+    margin-right: 0;
+    padding-left: 0;
+  }
+
+  .trusted-companies-badge {
+    margin-bottom: 16px;
+  }
+
+  .trusted-companies-heading {
+    font-size: clamp(2rem, 5vw, 2.6rem);
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .trusted-companies-section {
+    padding: 64px 0;
+  }
+
+  .partner-card {
+    min-width: 136px;
+    height: 50px;
+    padding: 0 16px;
   }
 }
 
@@ -1714,24 +1900,7 @@ a {
     right: 0;
   }
 
-  .trusted-companies__inner {
-    width: 100%;
-    min-height: 112px;
-    gap: 14px;
-  }
 
-  .trusted-companies__label {
-    font-size: 0.76rem;
-  }
-
-  .trusted-companies__copy {
-    gap: 32px;
-    padding-right: 32px;
-  }
-
-  .trusted-company {
-    font-size: 0.9rem;
-  }
 
   .hero-avatar--four .hero-avatar__tag {
     right: 0;
@@ -1852,7 +2021,7 @@ a {
     animation: none;
   }
 
-  .trusted-companies__track {
+  .trusted-companies-marquee-track {
     animation: none;
   }
 

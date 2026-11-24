@@ -90,7 +90,7 @@ export function Services() {
       <div className="container">
         <header className="services-heading">
           <span className="services-eyebrow">
-            <span aria-hidden="true">✳</span> What we do
+            What we do
           </span>
           <h2 className="section-heading">
             Engineering Future-Ready

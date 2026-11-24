@@ -14,10 +14,10 @@ export default function Home() {
       <SiteHeader />
       <main>
         <Hero />
-        <TrustedCompanies />
         <Services />
         <About />
         <Projects />
+        <TrustedCompanies />
         <Pricing />
         <Contact />
       </main>
