@@ -5,7 +5,7 @@ export type Project = {
   title: string;
   description: string;
   tags: string[];
-  caseStudyUrl: string;
+  inquiryUrl: string;
   liveUrl: string;
   displayUrl: string;
   image: string;

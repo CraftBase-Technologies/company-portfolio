@@ -51,7 +51,7 @@ export function Hero() {
             <a className="primary-btn" href="#projects">
               Explore our work
             </a>
-            <a className="secondary-btn" href="#contact">
+            <a className="secondary-btn" href="mailto:hello@craftbase.tech?subject=Book%20a%20call">
               Book a call
             </a>
           </div>

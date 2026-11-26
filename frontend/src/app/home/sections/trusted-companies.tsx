@@ -218,7 +218,7 @@ export function TrustedCompanies() {
               That Matter
             </h2>
 
-            <a href="#contact" className="trusted-companies-btn">
+            <a href="mailto:hello@craftbase.tech?subject=Partnership%20inquiry" className="trusted-companies-btn">
               Become a Partner
             </a>
           </div>

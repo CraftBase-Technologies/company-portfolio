@@ -42,8 +42,7 @@ const faqItems: FAQItem[] = [
 ];
 
 export function FAQ() {
-  // First item open by default matching the screenshot design
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const toggleItem = (index: number) => {
     setOpenIndex((prev) => (prev === index ? null : index));
@@ -69,7 +68,7 @@ export function FAQ() {
 
             <p className="faq-subtext">
               Not covered here?{" "}
-              <a href="#contact" className="faq-link">
+              <a href="mailto:hello@craftbase.tech" className="faq-link">
                 Ask us directly
               </a>{" "}
               and you will get a real answer, not a brochure.

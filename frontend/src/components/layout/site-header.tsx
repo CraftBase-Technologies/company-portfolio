@@ -1,15 +1,16 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
 export function SiteHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <header className="site-header">
+    <header className="site-header" id="top">
       <div className="container header-inner">
-        <a aria-label="CraftBase Technologies home" className="brand" href="#">
+        <Link aria-label="CraftBase Technologies home" className="brand" href="/">
           <Image
             alt="CraftBase Technologies logo"
             className="brand-logo"
@@ -18,7 +19,7 @@ export function SiteHeader() {
             src="/images/company_logo.png"
             width={128}
           />
-        </a>
+        </Link>
         <button
           aria-controls="site-navigation"
           aria-expanded={isMenuOpen}
@@ -36,11 +37,11 @@ export function SiteHeader() {
           className={`site-nav${isMenuOpen ? " site-nav--open" : ""}`}
           id="site-navigation"
         >
-          <a href="#" onClick={() => setIsMenuOpen(false)}>Home</a>
-          <a href="#about" onClick={() => setIsMenuOpen(false)}>About</a>
-          <a href="#services" onClick={() => setIsMenuOpen(false)}>Services</a>
-          <a href="#projects" onClick={() => setIsMenuOpen(false)}>Projects</a>
-          <a className="nav-cta" href="#contact" onClick={() => setIsMenuOpen(false)}>
+          <Link href="/" onClick={() => setIsMenuOpen(false)}>Home</Link>
+          <Link href="/#about" onClick={() => setIsMenuOpen(false)}>About</Link>
+          <Link href="/services" onClick={() => setIsMenuOpen(false)}>Services</Link>
+          <Link href="/#projects" onClick={() => setIsMenuOpen(false)}>Projects</Link>
+          <a className="nav-cta" href="mailto:hello@craftbase.tech" onClick={() => setIsMenuOpen(false)}>
             Let&apos;s talk <span aria-hidden="true">↗</span>
           </a>
         </nav>

@@ -1,4 +1,4 @@
-import { AboutStats } from "@/components/sections/about-stats";
+import { AboutStats } from "./about-stats";
 
 export function About() {
   return (

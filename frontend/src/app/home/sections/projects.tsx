@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
-import { projects } from "@/data/projects";
+import { projects } from "../data/projects";
 
 export function Projects() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -175,10 +175,10 @@ export function Projects() {
                 ))}
               </div>
 
-              {/* Read Case Study Button */}
+              {/* Project inquiry link */}
               <div className="projects-action-row">
-                <a href={currentProject.caseStudyUrl} className="projects-case-study-btn">
-                  <span>Read the case study</span>
+                <a href={currentProject.inquiryUrl} className="projects-case-study-btn">
+                  <span>Ask about this project</span>
                   <span className="btn-arrow" aria-hidden="true">→</span>
                 </a>
               </div>
