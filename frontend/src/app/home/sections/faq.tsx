@@ -1,7 +1,3 @@
-"use client";
-
-import { useState } from "react";
-
 type FAQItem = {
   id: string;
   question: string;
@@ -42,12 +38,6 @@ const faqItems: FAQItem[] = [
 ];
 
 export function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  const toggleItem = (index: number) => {
-    setOpenIndex((prev) => (prev === index ? null : index));
-  };
-
   return (
     <section className="section faq-section" id="faq" aria-labelledby="faq-title">
       <div className="container">
@@ -77,40 +67,29 @@ export function FAQ() {
 
           {/* Right Column: Accordion of Frequently Asked Questions */}
           <div className="faq-accordion" role="region" aria-label="Questions list">
-            {faqItems.map((item, index) => {
-              const isOpen = openIndex === index;
-              return (
-                <div
-                  key={item.id}
-                  className={`faq-item ${isOpen ? "is-open" : ""}`}
-                >
-                  <button
-                    type="button"
+            {faqItems.map((item) => (
+              <details className="faq-item" key={item.id} name="faq-items">
+                <summary
                     className="faq-question-btn"
-                    onClick={() => toggleItem(index)}
-                    aria-expanded={isOpen}
                     aria-controls={`faq-answer-${item.id}`}
                     id={`faq-btn-${item.id}`}
-                  >
+                >
                     <span className="faq-question-text">{item.question}</span>
-                    <span className="faq-toggle-icon" aria-hidden="true">
-                      {isOpen ? "−" : "+"}
-                    </span>
-                  </button>
+                    <span className="faq-toggle-icon" aria-hidden="true" />
+                </summary>
 
-                  <div
+                <div
                     id={`faq-answer-${item.id}`}
                     role="region"
                     aria-labelledby={`faq-btn-${item.id}`}
                     className="faq-answer-collapse"
-                  >
+                >
                     <div className="faq-answer-content">
                       <p>{item.answer}</p>
-                    </div>
                   </div>
                 </div>
-              );
-            })}
+              </details>
+            ))}
           </div>
         </div>
       </div>

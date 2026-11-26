@@ -8,7 +8,7 @@ export function SiteHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <header className="site-header" id="top">
+    <header className="site-header">
       <div className="container header-inner">
         <Link aria-label="CraftBase Technologies home" className="brand" href="/">
           <Image
