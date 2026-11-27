@@ -941,7 +941,7 @@ a {
 
 .projects-section {
   background: #ffffff;
-  padding: 104px 0;
+  padding: 144px 0 104px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   outline: none;
@@ -949,15 +949,55 @@ a {
 }
 
 .projects-header {
+  position: relative;
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 28px;
+  min-height: 96px;
+  padding-bottom: 10px;
   margin-bottom: 56px;
 }
 
-.projects-header-text {
-  max-width: 640px;
+.projects-title {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  margin: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(2.4rem, 5vw, 4.6rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.2;
+  padding: 6px 12px 10px;
+  text-align: center;
+  background: linear-gradient(
+    90deg,
+    var(--accent-strong),
+    var(--accent),
+    var(--accent-light),
+    #34d399,
+    var(--accent-light),
+    var(--accent),
+    var(--accent-strong)
+  );
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: projects-title-gradient 7s ease-in-out infinite;
+}
+
+@keyframes projects-title-gradient {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 .projects-header-actions {
@@ -967,67 +1007,50 @@ a {
   flex-shrink: 0;
 }
 
-.projects-counter {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 5px;
-  font-family: "Plus Jakarta Sans", "Manrope", sans-serif;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--foreground);
-  letter-spacing: -0.02em;
-}
-
-.projects-counter-divider {
-  color: var(--muted);
-  opacity: 0.6;
-  font-size: 0.95rem;
-}
-
-.projects-counter-total {
-  color: var(--muted);
-  font-size: 0.95rem;
-  font-weight: 600;
-}
-
-.projects-nav-buttons {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.projects-nav-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(23, 24, 21, 0.16);
-  background: #ffffff;
-  color: var(--foreground);
-  cursor: pointer;
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-}
-
-.projects-nav-btn:hover {
-  border-color: var(--foreground);
-  background: var(--foreground);
-  color: #ffffff;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.09);
-}
-
-.projects-nav-btn:active {
-  transform: translateY(0);
-}
-
 /* Flat Stage Layout (No enclosing card) */
 .projects-stage {
   position: relative;
   width: 100%;
-  overflow: hidden;
+  overflow: visible;
+}
+
+.projects-scroll-buttons {
+  position: absolute;
+  inset: 50% -64px auto;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.projects-scroll-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--foreground);
+  font-family: "Manrope", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 400;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.projects-scroll-btn:hover {
+  opacity: 0.55;
+  transform: scale(1.08);
+}
+
+.projects-scroll-btn:active {
+  transform: scale(0.96);
 }
 
 .projects-stage-grid {
@@ -1058,8 +1081,8 @@ a {
 .projects-showcase-title {
   margin: 0 0 22px 0;
   font-family: "Plus Jakarta Sans", "Manrope", sans-serif;
-  font-size: clamp(2.1rem, 3.8vw, 3.25rem);
-  font-weight: 800;
+  font-size: clamp(1.65rem, 3vw, 2.5rem);
+  font-weight: 400;
   line-height: 1.14;
   letter-spacing: -0.035em;
   color: #0f172a;
@@ -1308,24 +1331,37 @@ a {
 
   .projects-header {
     margin-bottom: 36px;
+    min-height: 82px;
+  }
+
+  .projects-scroll-buttons {
+    inset-inline: -28px;
   }
 }
 
 @media (max-width: 640px) {
   .projects-section {
-    padding: 72px 0;
+    padding: 96px 0 72px;
   }
 
   .projects-header {
+    align-items: flex-end;
     flex-direction: column;
-    align-items: flex-start;
     gap: 20px;
+    min-height: auto;
+    padding-bottom: 0;
     margin-bottom: 28px;
   }
 
-  .projects-header-actions {
+  .projects-title {
+    position: static;
     width: 100%;
-    justify-content: space-between;
+    transform: none;
+    font-size: clamp(1.35rem, 5vw, 2rem);
+  }
+
+  .projects-scroll-buttons {
+    inset-inline: 8px;
   }
 
   .projects-showcase-title {
@@ -2375,8 +2411,8 @@ a {
   }
 
   .projects-header {
-    align-items: flex-start;
-    flex-direction: column;
+    align-items: flex-end;
+    flex-direction: row;
   }
 
   .project-grid {
@@ -2491,6 +2527,10 @@ a {
   }
 
   .services-card__visual--animate {
+    animation: none;
+  }
+
+  .projects-title {
     animation: none;
   }
 }

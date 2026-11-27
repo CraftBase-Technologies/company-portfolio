@@ -83,70 +83,7 @@ export function Projects() {
       <div className="container">
         {/* Section Header with Left/Right Navigation Controls */}
         <div className="projects-header">
-          <div className="projects-header-text">
-            <p className="eyebrow">Selected works</p>
-            <h2 className="section-heading">Solutions We've Brought to Life</h2>
-          </div>
-
-          <div className="projects-header-actions">
-            {/* Slide Counter */}
-            <div className="projects-counter" aria-live="polite">
-              <span className="projects-counter-current">
-                {String(currentIndex + 1).padStart(2, "0")}
-              </span>
-              <span className="projects-counter-divider">/</span>
-              <span className="projects-counter-total">
-                {String(projects.length).padStart(2, "0")}
-              </span>
-            </div>
-
-            {/* Left and Right Buttons to swipe projects */}
-            <div className="projects-nav-buttons" role="group" aria-label="Project slide controls">
-              <button
-                type="button"
-                className="projects-nav-btn projects-nav-btn--prev"
-                onClick={handlePrev}
-                aria-label="Previous project"
-                title="Previous project (←)"
-              >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M19 12H5M12 19l-7-7 7-7" />
-                </svg>
-              </button>
-
-              <button
-                type="button"
-                className="projects-nav-btn projects-nav-btn--next"
-                onClick={handleNext}
-                aria-label="Next project"
-                title="Next project (→)"
-              >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-          </div>
+          <h2 className="projects-title">Building Ideas. Delivering Results.</h2>
         </div>
 
         {/* Flat Showcase Stage (No outer card) */}
@@ -156,6 +93,27 @@ export function Projects() {
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
         >
+          <div className="projects-scroll-buttons" role="group" aria-label="Project scroll controls">
+            <button
+              type="button"
+              className="projects-scroll-btn projects-scroll-btn--prev"
+              onClick={handlePrev}
+              aria-label="Previous project"
+              title="Previous project (←)"
+            >
+              &lt;
+            </button>
+            <button
+              type="button"
+              className="projects-scroll-btn projects-scroll-btn--next"
+              onClick={handleNext}
+              aria-label="Next project"
+              title="Next project (→)"
+            >
+              &gt;
+            </button>
+          </div>
+
           <div className="projects-stage-grid">
             {/* Left Column: Project Details (Eyebrow, Title, Description, Tags, Action) */}
             <div
