@@ -68,6 +68,12 @@ export function SiteFooter() {
             <a href="mailto:hello@craftbase.tech">Email support</a>
           </nav>
 
+          <nav aria-label="Legal and Policies" className="footer-column">
+            <h2>Legal &amp; Policies</h2>
+            <Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
+          </nav>
+
           <div className="footer-column footer-contact">
             <h2>Contact</h2>
             <a className="footer-contact__item" href="mailto:hello@craftbase.tech">
