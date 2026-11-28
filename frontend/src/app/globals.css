@@ -330,6 +330,7 @@ a {
   justify-content: center;
   gap: 16px;
   flex-wrap: wrap;
+  margin-bottom: 30px;
 }
 
 .primary-btn,
@@ -365,7 +366,7 @@ a {
   position: relative;
   width: min(940px, 100%);
   height: clamp(190px, 24vw, 270px);
-  margin: 18px auto 0;
+  margin: 0 auto;
 }
 
 .hero-avatar {
@@ -388,7 +389,19 @@ a {
 
 .hero-avatar__photo {
   object-fit: cover;
+}
+
+.hero-avatar--one .hero-avatar__photo {
+  transform: scale(1.20);
   object-position: center 28%;
+}
+
+.hero-avatar--two .hero-avatar__photo {
+  object-position: center 20%;
+}
+
+.hero-avatar--three .hero-avatar__photo {
+  object-position: center 5%;
 }
 
 .hero-avatar__portrait {
@@ -436,10 +449,7 @@ a {
 
 .hero-avatar--one {
   --avatar-bg: #ddc4a8;
-  --avatar-skin: #c98762;
-  --avatar-hair: #332b27;
-  --avatar-shirt: #d7e8d2;
-  --avatar-size: clamp(88px, 12vw, 142px);
+  --avatar-size: clamp(88px, 20vw, 160px);
 
   top: 26%;
   left: 7%;
@@ -447,10 +457,7 @@ a {
 }
 
 .hero-avatar--two {
-  --avatar-bg: #d8b99a;
-  --avatar-skin: #9c6249;
-  --avatar-hair: #201f20;
-  --avatar-shirt: #577563;
+  --avatar-bg: #ddc4a8;
   --avatar-size: clamp(120px, 17vw, 194px);
 
   top: 0;
@@ -459,27 +466,12 @@ a {
 }
 
 .hero-avatar--three {
-  --avatar-bg: #e6cdb2;
-  --avatar-skin: #d49b76;
-  --avatar-hair: #46342d;
-  --avatar-shirt: #c58f80;
+  --avatar-bg: #ddc4a8;
   --avatar-size: clamp(100px, 14vw, 158px);
 
   top: 32%;
   left: 59%;
   animation-delay: -2s;
-}
-
-.hero-avatar--four {
-  --avatar-bg: #d4b69a;
-  --avatar-skin: #b97856;
-  --avatar-hair: #282525;
-  --avatar-shirt: #a7bd8e;
-  --avatar-size: clamp(86px, 11vw, 130px);
-
-  top: 8%;
-  right: 5%;
-  animation-delay: -4s;
 }
 
 /* Trusted Companies / Partners Section */
@@ -2344,7 +2336,6 @@ a {
 
   .hero-people {
     height: 190px;
-    margin-top: 32px;
   }
 
   .hero-avatar--one .hero-avatar__tag {
@@ -2371,21 +2362,6 @@ a {
 
     top: 45%;
     left: 58%;
-  }
-
-  .hero-avatar--four {
-    --avatar-size: 68px;
-
-    top: -12%;
-    right: 0;
-  }
-
-
-
-  .hero-avatar--four .hero-avatar__tag {
-    right: 0;
-    left: auto;
-    transform: none;
   }
 
   .about-grid {
@@ -2477,17 +2453,8 @@ a {
     left: 0;
   }
 
-  .hero-avatar--four {
-    --avatar-size: 68px;
-
-    top: 140px;
-    right: auto;
-    left: 62%;
-  }
-
   .hero-avatar__tag,
-  .hero-avatar--one .hero-avatar__tag,
-  .hero-avatar--four .hero-avatar__tag {
+  .hero-avatar--one .hero-avatar__tag {
     right: auto;
     left: 0;
     transform: none;
