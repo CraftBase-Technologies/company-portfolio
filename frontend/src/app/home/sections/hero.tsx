@@ -19,6 +19,12 @@ const teamProfiles = [
     role: "Software Engineer",
     imageSrc: "/images/porosh_islam.png",
   },
+  {
+    avatarClass: "hero-avatar--four",
+    name: "Rakib Hossain",
+    role: "SQA Engineer",
+    imageSrc: "/images/rakib.png",
+  },
 ];
 
 export function Hero() {

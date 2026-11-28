@@ -404,6 +404,11 @@ a {
   object-position: center 5%;
 }
 
+.hero-avatar--four .hero-avatar__photo {
+  
+  object-position: center 24%;
+}
+
 .hero-avatar__portrait {
   display: block;
   width: 100%;
@@ -458,7 +463,7 @@ a {
 
 .hero-avatar--two {
   --avatar-bg: #ddc4a8;
-  --avatar-size: clamp(120px, 17vw, 194px);
+  --avatar-size: clamp(92px, 13vw, 150px);
 
   top: 0;
   left: 31%;
@@ -472,6 +477,15 @@ a {
   top: 32%;
   left: 59%;
   animation-delay: -2s;
+}
+
+.hero-avatar--four {
+  --avatar-bg: #ddc4a8;
+  --avatar-size: clamp(92px, 13vw, 150px);
+
+  top: 0;
+  right: 0;
+  animation-delay: -4s;
 }
 
 /* Trusted Companies / Partners Section */
@@ -2351,7 +2365,7 @@ a {
   }
 
   .hero-avatar--two {
-    --avatar-size: 104px;
+    --avatar-size: 82px;
 
     top: 0;
     left: 27%;
@@ -2362,6 +2376,13 @@ a {
 
     top: 45%;
     left: 58%;
+  }
+
+  .hero-avatar--four {
+    --avatar-size: 76px;
+
+    top: 0;
+    right: 0;
   }
 
   .about-grid {
@@ -2451,6 +2472,13 @@ a {
 
     top: 140px;
     left: 0;
+  }
+
+  .hero-avatar--four {
+    --avatar-size: 70px;
+
+    top: 0;
+    right: 0;
   }
 
   .hero-avatar__tag,
