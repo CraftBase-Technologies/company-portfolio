@@ -53,7 +53,7 @@ export function SiteHeader() {
           <Link href="/services" onClick={() => setIsMenuOpen(false)}>Services</Link>
           <Link href="/#projects" onClick={() => setIsMenuOpen(false)}>Projects</Link>
           <a className="nav-cta" href="mailto:hello@craftbase.tech" onClick={() => setIsMenuOpen(false)}>
-            Let&apos;s talk <span aria-hidden="true">↗</span>
+            Let&apos;s talk
           </a>
         </nav>
       </div>
