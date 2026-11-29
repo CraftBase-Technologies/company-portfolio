@@ -7,6 +7,8 @@ export function Projects() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState<"next" | "prev">("next");
   const [animCount, setAnimCount] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isPageVisible, setIsPageVisible] = useState(true);
 
   const touchStartXRef = useRef(0);
   const touchEndXRef = useRef(0);
@@ -20,6 +22,30 @@ export function Projects() {
       }
     });
   }, []);
+
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      setIsPageVisible(document.visibilityState === "visible");
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => document.removeEventListener("visibilitychange", handleVisibilityChange);
+  }, []);
+
+  useEffect(() => {
+    if (isPaused || !isPageVisible) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) return;
+
+    const intervalId = window.setInterval(() => {
+      setDirection("next");
+      setCurrentIndex((prev) => (prev + 1) % projects.length);
+      setAnimCount((count) => count + 1);
+    }, 5000);
+
+    return () => window.clearInterval(intervalId);
+  }, [currentIndex, isPaused, isPageVisible]);
 
   const handleNext = useCallback(() => {
     setDirection("next");
@@ -92,6 +118,15 @@ export function Projects() {
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onFocusCapture={() => setIsPaused(true)}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+              setIsPaused(false);
+            }
+          }}
+          aria-live="polite"
         >
           <div className="projects-scroll-buttons" role="group" aria-label="Project scroll controls">
             <button
