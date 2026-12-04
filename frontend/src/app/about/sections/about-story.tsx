@@ -28,20 +28,13 @@ export function AboutStory() {
       <div className="container">
         <div className="about-page-story__top">
           <div className="about-page-story__eyebrow-wrap">
-            <span className="about-page-story__dash" aria-hidden="true" />
             <p className="eyebrow">Who we are</p>
           </div>
 
           <div className="about-page-story__copy-col">
-            <p className="about-page-story__lead">
-              We started CraftBase Technologies with a straightforward goal: make
-              high-craft software engineering and practical AI accessible to teams
-              that refuse to compromise on quality or speed.
-            </p>
             <p className="about-page-story__body">
-              Instead of bloated handoffs or rigid templates, we embed alongside
-              your team as focused product builders — turning complex requirements
-              into clear architecture, polished interfaces, and dependable releases.
+              At CraftBase Technologies, we believe great software should be built on engineering excellence, not compromises. We work with businesses and ambitious founders to turn ideas into reliable, scalable digital products without the unnecessary complexity and overhead of traditional software development. Based in Bangladesh, we leverage a talented engineering team and a global mindset to deliver solutions that balance quality, efficiency, and cost-effectiveness. <br/> <br/>
+              We choose an engineering-first approach over a volume-driven model. By keeping our teams lean, collaborative, and technically focused, we ensure that every project receives the attention it deserves. From initial planning to final deployment, our engineers stay closely involved throughout the process, prioritizing clean architecture, thoughtful problem-solving, and long-term maintainability. We don't just build software to meet today's requirements; we build technology that grows with your business.
             </p>
           </div>
         </div>
