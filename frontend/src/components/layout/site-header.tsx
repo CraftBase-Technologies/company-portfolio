@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-export function SiteHeader() {
+export function SiteHeader({ solid = false }: { solid?: boolean }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -19,7 +19,11 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header className={`site-header${isScrolled ? " site-header--scrolled" : ""}`}>
+    <header
+      className={`site-header${isScrolled || solid ? " site-header--scrolled" : ""}${
+        solid ? " site-header--solid" : ""
+      }`}
+    >
       <div className="container header-inner">
         <Link aria-label="CraftBase Technologies home" className="brand" href="/">
           <Image
@@ -49,7 +53,7 @@ export function SiteHeader() {
           id="site-navigation"
         >
           <Link href="/" onClick={() => setIsMenuOpen(false)}>Home</Link>
-          <Link href="/#about" onClick={() => setIsMenuOpen(false)}>About</Link>
+          <Link href="/about" onClick={() => setIsMenuOpen(false)}>About</Link>
           <Link href="/services" onClick={() => setIsMenuOpen(false)}>Services</Link>
           <Link href="/#projects" onClick={() => setIsMenuOpen(false)}>Projects</Link>
           <a className="nav-cta" href="mailto:hello@craftbase.tech" onClick={() => setIsMenuOpen(false)}>
