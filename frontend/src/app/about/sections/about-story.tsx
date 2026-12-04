@@ -34,7 +34,7 @@ export function AboutStory() {
           <div className="about-page-story__copy-col">
             <p className="about-page-story__body">
               At CraftBase Technologies, we believe great software should be built on engineering excellence, not compromises. We work with businesses and ambitious founders to turn ideas into reliable, scalable digital products without the unnecessary complexity and overhead of traditional software development. Based in Bangladesh, we leverage a talented engineering team and a global mindset to deliver solutions that balance quality, efficiency, and cost-effectiveness. <br/> <br/>
-              We choose an engineering-first approach over a volume-driven model. By keeping our teams lean, collaborative, and technically focused, we ensure that every project receives the attention it deserves. From initial planning to final deployment, our engineers stay closely involved throughout the process, prioritizing clean architecture, thoughtful problem-solving, and long-term maintainability. We don't just build software to meet today's requirements; we build technology that grows with your business.
+              We choose an engineering-first approach over a volume-driven model. By keeping our teams lean, collaborative, and technically focused, we ensure that every project receives the attention it deserves. From initial planning to final deployment, our engineers stay closely involved throughout the process, prioritizing clean architecture, thoughtful problem-solving, and long-term maintainability. We don&apos;t just build software to meet today&apos;s requirements; we build technology that grows with your business.
             </p>
           </div>
         </div>
