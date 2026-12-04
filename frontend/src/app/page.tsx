@@ -1,4 +1,5 @@
 import { About } from "./home/sections/about";
+import { ClientReviews } from "./home/sections/client-reviews";
 import { FAQ } from "./home/sections/faq";
 import { Hero } from "./home/sections/hero";
 import { Projects } from "./home/sections/projects";
@@ -17,6 +18,7 @@ export default function Home() {
         <About />
         <Projects />
         <TrustedCompanies />
+        <ClientReviews />
         <FAQ />
       </main>
       <SiteFooter />
