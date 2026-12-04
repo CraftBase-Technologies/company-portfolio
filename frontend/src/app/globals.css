@@ -2970,8 +2970,8 @@ a {
 .about-page-story__top {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  max-width: 920px;
+  align-items: stretch;
+  width: 100%;
   margin-bottom: 56px;
 }
 
@@ -2980,11 +2980,11 @@ a {
   align-items: center;
   gap: 12px;
   margin-bottom: 22px;
-  color: #00693f;
 }
 
 .about-page-story__eyebrow-wrap .eyebrow {
   margin: 0;
+  color: var(--accent);
 }
 
 .about-page-story__dash {
@@ -2999,6 +2999,11 @@ a {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  width: 100%;
+  padding: 32px 36px;
+  border: 1px solid rgba(0, 105, 63, 0.16);
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ecf8f0 0%, #ddf1e4 100%);
 }
 
 .about-page-story__lead {
@@ -3013,10 +3018,10 @@ a {
 
 .about-page-story__body {
   margin: 0;
-  max-width: 720px;
-  color: var(--muted);
+  color: #1c3a29;
   font-size: 1.04rem;
   line-height: 1.85;
+  text-align: justify;
 }
 
 .about-values-grid {
@@ -3084,23 +3089,45 @@ a {
 }
 
 .about-page-cta {
+  padding: 44px 0;
   background: var(--surface);
   border-top: 1px solid var(--line);
 }
 
 .about-page-cta__inner {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 32px;
+  gap: 24px;
   flex-wrap: wrap;
+}
+
+.about-page-cta__copy .eyebrow {
+  margin-bottom: 6px;
+}
+
+.about-page-cta__heading {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--foreground);
 }
 
 .about-page-cta__actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
+}
+
+.about-page-cta__actions .primary-btn,
+.about-page-cta__actions .secondary-btn {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 0.9rem;
 }
 
 @media (max-width: 900px) {

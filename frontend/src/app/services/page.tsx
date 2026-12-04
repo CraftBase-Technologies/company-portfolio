@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader solid />
       <main>
         <ServiceIntro />
         <ServiceCatalog />

@@ -2,11 +2,11 @@ import Link from "next/link";
 
 export function AboutCTA() {
   return (
-    <section className="section about-page-cta">
+    <section className="about-page-cta">
       <div className="container about-page-cta__inner">
-        <div>
+        <div className="about-page-cta__copy">
           <p className="eyebrow">Work with us</p>
-          <h2 className="section-heading">Have a product in mind?</h2>
+          <h2 className="about-page-cta__heading">Have a product in mind?</h2>
         </div>
         <div className="about-page-cta__actions">
           <a
