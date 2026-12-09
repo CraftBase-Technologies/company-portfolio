@@ -10,21 +10,46 @@ export function ServiceCatalog() {
             The right expertise for every step.
           </h2>
         </header>
-        <div className="service-catalog__grid">
-          {services.map((service, index) => (
-            <article className="service-detail-card" key={service.name}>
-              <p className="service-detail-card__number">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-              <h3>{service.name}</h3>
-              <p className="service-detail-card__description">
-                {service.description}
-              </p>
-              <ul>
-                {service.coreServices.map((offering) => (
-                  <li key={offering}>{offering}</li>
-                ))}
-              </ul>
+
+        <div className="service-showcase-list">
+          {services.map((service) => (
+            <article className="service-showcase-row" key={service.name}>
+              <div className="service-showcase-left">
+                <div className="service-showcase-eyebrow-wrap">
+                  <span className="service-showcase-eyebrow">{service.eyebrow}</span>
+                </div>
+
+                <h3 className="service-showcase-title">{service.name}</h3>
+
+                <p className="service-showcase-desc">{service.description}</p>
+
+                <div className="service-showcase-tags" role="list">
+                  {service.tags.map((tag) => (
+                    <span className="service-showcase-tag" key={tag} role="listitem">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <a
+                  className="service-showcase-btn"
+                  href={`mailto:hello@craftbase.tech?subject=${encodeURIComponent(service.name)}`}
+                >
+                  <span>{service.ctaLabel}</span>
+                </a>
+              </div>
+
+              <div className="service-showcase-card">
+                <p className="service-showcase-card__label">WHAT YOU GET</p>
+                <ul className="service-showcase-card__list">
+                  {service.deliverables.map((item) => (
+                    <li className="service-showcase-card__item" key={item}>
+                      <span className="service-showcase-card__dot" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </article>
           ))}
         </div>

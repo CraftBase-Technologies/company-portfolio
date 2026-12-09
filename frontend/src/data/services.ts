@@ -1,8 +1,19 @@
 export const services = [
   {
+    eyebrow: "BUILD",
     name: "Product Design & Development",
     description:
       "Turn a promising idea into a useful digital product. We bring product strategy, thoughtful design, and dependable engineering together from first concept through launch.",
+    tags: ["Web", "Mobile", "SaaS", "APIs"],
+    ctaLabel: "Explore product build",
+    deliverables: [
+      "A working product in staging within the first month, not a slide deck",
+      "TypeScript codebase on Next.js, React Native, or Node — yours, in your repo",
+      "Product strategy, UX/UI flows, and interactive prototypes before heavy build",
+      "CI/CD pipeline, staging and production environments, and clean deployment",
+      "Test suite covering critical user journeys and core business logic",
+      "Handover docs, architecture notes, and post-launch engineering support",
+    ],
     coreServices: [
       "Product Strategy",
       "UX/UI Design",
@@ -15,9 +26,20 @@ export const services = [
     ],
   },
   {
+    eyebrow: "DESIGN",
     name: "UI/UX Design",
     description:
       "We create clear, intuitive product experiences that help people get things done. From early research and wireframes to polished interfaces, every decision is made with your users and business goals in mind.",
+    tags: ["UX Audit", "Wireframes", "Design Systems", "SaaS UI"],
+    ctaLabel: "Explore UI/UX design",
+    deliverables: [
+      "User flows and information architecture mapped around real customer tasks",
+      "Clickable Figma prototypes ready for stakeholder and user validation",
+      "Reusable component library, typography scale, and design tokens",
+      "Responsive desktop, tablet, and mobile screens for every core state",
+      "UX audit of existing journeys to remove friction and drop-off points",
+      "Developer-ready specs with edge cases, empty states, and micro-interactions",
+    ],
     coreServices: [
       "UX Design",
       "UI Design",
@@ -30,9 +52,20 @@ export const services = [
     ],
   },
   {
+    eyebrow: "WEB",
     name: "Web Design & Development",
     description:
       "Build a strong digital presence with a fast, accessible website designed around your brand and your customers. We take projects from page structure and visual design through development and launch.",
+    tags: ["Next.js", "Frontend", "E-commerce", "SEO & Speed"],
+    ctaLabel: "Explore web development",
+    deliverables: [
+      "Fast, SEO-ready pages built with modern semantic HTML and Next.js",
+      "Custom visual system tailored to your brand — no generic templates",
+      "CMS or e-commerce integration so your team can update content freely",
+      "Accessibility-checked layouts that work seamlessly across all viewports",
+      "Core Web Vitals optimization for sub-second loading and smooth motion",
+      "Ongoing maintenance, security updates, and post-launch support",
+    ],
     coreServices: [
       "Website Design",
       "Frontend Development",
@@ -45,9 +78,20 @@ export const services = [
     ],
   },
   {
+    eyebrow: "MOBILE",
     name: "Mobile App Development",
     description:
       "Bring your app idea to life with reliable mobile experiences for iOS and Android. We focus on intuitive interfaces, smooth performance, and the integrations your product needs.",
+    tags: ["iOS", "Android", "Cross-Platform", "APIs"],
+    ctaLabel: "Explore mobile apps",
+    deliverables: [
+      "Native-feel iOS and Android apps built for 60fps responsiveness",
+      "Clean API, auth, push notification, and offline-sync integrations",
+      "Intuitive mobile-first UI/UX tailored to platform guidelines",
+      "Automated device testing across screen sizes and OS versions",
+      "Full App Store and Google Play release preparation and submission",
+      "Crash monitoring, analytics wiring, and post-release iteration",
+    ],
     coreServices: [
       "iOS Development",
       "Android Development",
@@ -60,9 +104,20 @@ export const services = [
     ],
   },
   {
+    eyebrow: "TEAMS",
     name: "Outsourcing Software Development",
     description:
       "Extend your team with experienced software professionals who integrate into your workflow. Get flexible support across engineering, design, and quality assurance to keep delivery moving.",
+    tags: ["Dedicated Engineers", "QA", "UI/UX", "Full-Cycle"],
+    ctaLabel: "Explore team extension",
+    deliverables: [
+      "Senior engineers, designers, and QA specialists you interview first",
+      "Direct daily collaboration in your Slack, Jira, GitHub, and standups",
+      "Guaranteed timezone overlap so decisions never stall overnight",
+      "Clean pull requests, peer code reviews, and documented handoffs",
+      "Flexible scaling up or down with transparent monthly engagement",
+      "100% IP and repository ownership under your organization from day one",
+    ],
     coreServices: [
       "Dedicated Developers",
       "Team Augmentation",
