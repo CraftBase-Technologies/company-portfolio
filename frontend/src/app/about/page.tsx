@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { AboutCTA } from "./sections/about-cta";
 import { AboutIntro } from "./sections/about-intro";
 import { AboutStory } from "./sections/about-story";
+import { AboutTeam } from "./sections/about-team";
 
 export const metadata: Metadata = {
   title: "About | CraftBase Technologies",
@@ -18,6 +19,7 @@ export default function AboutPage() {
       <main>
         <AboutIntro />
         <AboutStory />
+        <AboutTeam />
         <AboutCTA />
       </main>
       <SiteFooter />

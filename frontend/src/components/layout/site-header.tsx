@@ -2,21 +2,45 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 export function SiteHeader({ solid = false }: { solid?: boolean }) {
+  const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [homeSection, setHomeSection] = useState<"home" | "projects">("home");
 
   useEffect(() => {
     const updateHeaderState = () => {
       setIsScrolled(window.scrollY > 24);
+
+      if (pathname === "/") {
+        const projectsEl = document.getElementById("projects");
+        if (projectsEl) {
+          const rect = projectsEl.getBoundingClientRect();
+          if (rect.top <= 160 && rect.bottom > 160) {
+            setHomeSection("projects");
+            return;
+          }
+        }
+        setHomeSection(window.location.hash === "#projects" ? "projects" : "home");
+      }
     };
 
     updateHeaderState();
     window.addEventListener("scroll", updateHeaderState, { passive: true });
-    return () => window.removeEventListener("scroll", updateHeaderState);
-  }, []);
+    window.addEventListener("hashchange", updateHeaderState);
+    return () => {
+      window.removeEventListener("scroll", updateHeaderState);
+      window.removeEventListener("hashchange", updateHeaderState);
+    };
+  }, [pathname]);
+
+  const isAboutActive = pathname === "/about" || pathname.startsWith("/about/");
+  const isServicesActive = pathname === "/services" || pathname.startsWith("/services/");
+  const isProjectsActive = pathname === "/" && homeSection === "projects";
+  const isHomeActive = pathname === "/" && !isProjectsActive;
 
   return (
     <header
@@ -52,10 +76,44 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
           className={`site-nav${isMenuOpen ? " site-nav--open" : ""}`}
           id="site-navigation"
         >
-          <Link href="/" onClick={() => setIsMenuOpen(false)}>Home</Link>
-          <Link href="/about" onClick={() => setIsMenuOpen(false)}>About</Link>
-          <Link href="/services" onClick={() => setIsMenuOpen(false)}>Services</Link>
-          <Link href="/#projects" onClick={() => setIsMenuOpen(false)}>Projects</Link>
+          <Link
+            aria-current={isHomeActive ? "page" : undefined}
+            className={isHomeActive ? "is-active" : undefined}
+            href="/"
+            onClick={() => {
+              setHomeSection("home");
+              setIsMenuOpen(false);
+            }}
+          >
+            Home
+          </Link>
+          <Link
+            aria-current={isAboutActive ? "page" : undefined}
+            className={isAboutActive ? "is-active" : undefined}
+            href="/about"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            About
+          </Link>
+          <Link
+            aria-current={isServicesActive ? "page" : undefined}
+            className={isServicesActive ? "is-active" : undefined}
+            href="/services"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Services
+          </Link>
+          <Link
+            aria-current={isProjectsActive ? "location" : undefined}
+            className={isProjectsActive ? "is-active" : undefined}
+            href="/#projects"
+            onClick={() => {
+              setHomeSection("projects");
+              setIsMenuOpen(false);
+            }}
+          >
+            Projects
+          </Link>
           <a className="nav-cta" href="mailto:hello@craftbase.tech" onClick={() => setIsMenuOpen(false)}>
             Let&apos;s talk
           </a>
