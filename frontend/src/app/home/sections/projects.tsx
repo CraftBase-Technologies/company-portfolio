@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { projects } from "../data/projects";
 
@@ -168,12 +169,16 @@ export function Projects() {
                 ))}
               </div>
 
-              {/* Project inquiry link */}
+              {/* Project detail & all projects links */}
               <div className="projects-action-row">
-                <a href={currentProject.inquiryUrl} className="projects-case-study-btn">
-                  <span>Ask about this project</span>
+                <Link href={`/projects/${currentProject.id}`} className="projects-case-study-btn">
+                  <span>View project details</span>
                   <span className="btn-arrow" aria-hidden="true">→</span>
-                </a>
+                </Link>
+                <Link href="/projects" className="projects-all-link">
+                  <span>All projects</span>
+                  <span aria-hidden="true">↗</span>
+                </Link>
               </div>
             </div>
 

@@ -39,7 +39,10 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
 
   const isAboutActive = pathname === "/about" || pathname.startsWith("/about/");
   const isServicesActive = pathname === "/services" || pathname.startsWith("/services/");
-  const isProjectsActive = pathname === "/" && homeSection === "projects";
+  const isProjectsActive =
+    pathname === "/projects" ||
+    pathname.startsWith("/projects/") ||
+    (pathname === "/" && homeSection === "projects");
   const isHomeActive = pathname === "/" && !isProjectsActive;
 
   return (
@@ -104,11 +107,16 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
             Services
           </Link>
           <Link
-            aria-current={isProjectsActive ? "location" : undefined}
+            aria-current={
+              pathname === "/projects" || pathname.startsWith("/projects/")
+                ? "page"
+                : isProjectsActive
+                  ? "location"
+                  : undefined
+            }
             className={isProjectsActive ? "is-active" : undefined}
-            href="/#projects"
+            href="/projects"
             onClick={() => {
-              setHomeSection("projects");
               setIsMenuOpen(false);
             }}
           >
