@@ -162,7 +162,12 @@ export function Hero() {
             <a className="primary-btn" href="#projects">
               Explore our work
             </a>
-            <a className="secondary-btn" href="mailto:hello@craftbase.tech?subject=Book%20a%20call">
+            <a
+              className="secondary-btn"
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=craftbasetechnologies%40gmail.com&su=Book%20a%20call"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Book a call
             </a>
           </div>

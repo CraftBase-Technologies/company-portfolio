@@ -11,7 +11,9 @@ export function AboutCTA() {
         <div className="about-page-cta__actions">
           <a
             className="primary-btn"
-            href="mailto:hello@craftbase.tech?subject=Book%20a%20call"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=craftbasetechnologies%40gmail.com&su=Book%20a%20call"
+            target="_blank"
+            rel="noopener noreferrer"
           >
             Book a call
           </a>

@@ -33,7 +33,9 @@ export function ServiceCatalog() {
 
                 <a
                   className="service-showcase-btn"
-                  href={`mailto:hello@craftbase.tech?subject=${encodeURIComponent(service.name)}`}
+                  href={`https://mail.google.com/mail/?view=cm&fs=1&to=craftbasetechnologies%40gmail.com&su=${encodeURIComponent(service.name)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   <span>{service.ctaLabel}</span>
                 </a>

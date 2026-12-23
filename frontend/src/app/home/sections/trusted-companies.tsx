@@ -218,7 +218,12 @@ export function TrustedCompanies() {
               That Matter
             </h2>
 
-            <a href="mailto:hello@craftbase.tech?subject=Partnership%20inquiry" className="trusted-companies-btn">
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=craftbasetechnologies%40gmail.com&su=Partnership%20inquiry"
+              className="trusted-companies-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Become a Partner
             </a>
           </div>

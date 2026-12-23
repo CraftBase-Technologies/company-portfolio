@@ -50,6 +50,16 @@ export function SiteFooter() {
                     <circle cx="17.5" cy="6.8" fill="currentColor" r="1" stroke="none" />
                   </svg>
                 </a>
+                <a
+                  aria-label="CraftBase Technologies on Facebook"
+                  href="https://www.facebook.com/"
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M13.5 21v-8.2h2.75l.41-3.2H13.5V7.56c0-.93.26-1.56 1.59-1.56h1.7V3.14A22.7 22.7 0 0 0 14.3 3c-2.46 0-4.15 1.5-4.15 4.26v2.34H7.37v3.2h2.78V21h3.35Z" />
+                  </svg>
+                </a>
               </div>
             </div>
           </div>
@@ -64,8 +74,20 @@ export function SiteFooter() {
           <nav aria-label="Support" className="footer-column">
             <h2>Support</h2>
             <Link href="/#faq">FAQs</Link>
-            <a href="mailto:hello@craftbase.tech">Contact us</a>
-            <a href="mailto:hello@craftbase.tech">Email support</a>
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=craftbasetechnologies%40gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Contact us
+            </a>
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=craftbasetechnologies%40gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Email support
+            </a>
           </nav>
 
           <nav aria-label="Legal and Policies" className="footer-column">
@@ -76,16 +98,26 @@ export function SiteFooter() {
 
           <div className="footer-column footer-contact">
             <h2>Contact</h2>
-            <a className="footer-contact__item" href="mailto:hello@craftbase.tech">
+            <a
+              className="footer-contact__item"
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=craftbasetechnologies%40gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <span aria-hidden="true" className="footer-contact__icon">
                 <svg fill="none" viewBox="0 0 24 24">
                   <rect height="14" rx="2" width="18" x="3" y="5" />
                   <path d="m4 7 8 6 8-6" />
                 </svg>
               </span>
-              <span>hello@craftbase.tech</span>
+              <span>craftbasetechnologies@gmail.com</span>
             </a>
-            <a className="footer-contact__item" href="mailto:hello@craftbase.tech?subject=Project%20inquiry">
+            <a
+              className="footer-contact__item"
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=craftbasetechnologies%40gmail.com&su=Project%20inquiry"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <span aria-hidden="true" className="footer-contact__icon">
                 <svg fill="none" viewBox="0 0 24 24">
                   <path d="M7 17 4 20v-4.5A8 8 0 1 1 7 17Z" />

@@ -58,7 +58,12 @@ export function FAQ() {
 
             <p className="faq-subtext">
               Not covered here?{" "}
-              <a href="mailto:hello@craftbase.tech" className="faq-link">
+              <a
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=craftbasetechnologies%40gmail.com&su=Question%20from%20FAQ"
+                className="faq-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Ask us directly
               </a>{" "}
               and you will get a real answer, not a brochure.

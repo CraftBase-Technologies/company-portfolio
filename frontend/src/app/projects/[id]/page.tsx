@@ -105,7 +105,12 @@ export default async function ProjectDetailPage({
               >
                 Visit {project.displayUrl} <span aria-hidden="true">↗</span>
               </a>
-              <a className="service-page-link projects-page-intro__home-link" href={project.inquiryUrl}>
+              <a
+                className="service-page-link projects-page-intro__home-link"
+                href={project.inquiryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Ask about this project <span aria-hidden="true">→</span>
               </a>
             </div>

@@ -11,7 +11,9 @@ export function ProjectsCTA() {
         <div className="about-page-cta__actions">
           <a
             className="primary-btn"
-            href="mailto:hello@craftbase.tech?subject=Start%20a%20Project"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=craftbasetechnologies%40gmail.com&su=Start%20a%20Project"
+            target="_blank"
+            rel="noopener noreferrer"
           >
             Start a project
           </a>

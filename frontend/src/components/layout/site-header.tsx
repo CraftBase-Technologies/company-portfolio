@@ -39,6 +39,7 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
 
   const isAboutActive = pathname === "/about" || pathname.startsWith("/about/");
   const isServicesActive = pathname === "/services" || pathname.startsWith("/services/");
+  const isContactActive = pathname === "/contact" || pathname.startsWith("/contact/");
   const isProjectsActive =
     pathname === "/projects" ||
     pathname.startsWith("/projects/") ||
@@ -122,9 +123,14 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
           >
             Projects
           </Link>
-          <a className="nav-cta" href="mailto:hello@craftbase.tech" onClick={() => setIsMenuOpen(false)}>
+          <Link
+            aria-current={isContactActive ? "page" : undefined}
+            className={`nav-cta${isContactActive ? " is-active" : ""}`}
+            href="/contact"
+            onClick={() => setIsMenuOpen(false)}
+          >
             Let&apos;s talk
-          </a>
+          </Link>
         </nav>
       </div>
     </header>
