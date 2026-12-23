@@ -169,15 +169,11 @@ export function Projects() {
                 ))}
               </div>
 
-              {/* Project detail & all projects links */}
+              {/* Project detail link */}
               <div className="projects-action-row">
                 <Link href={`/projects/${currentProject.id}`} className="projects-case-study-btn">
                   <span>View project details</span>
                   <span className="btn-arrow" aria-hidden="true">→</span>
-                </Link>
-                <Link href="/projects" className="projects-all-link">
-                  <span>All projects</span>
-                  <span aria-hidden="true">↗</span>
                 </Link>
               </div>
             </div>
