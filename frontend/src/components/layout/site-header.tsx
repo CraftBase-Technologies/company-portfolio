@@ -9,42 +9,22 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [homeSection, setHomeSection] = useState<"home" | "projects">("home");
 
   useEffect(() => {
     const updateHeaderState = () => {
       setIsScrolled(window.scrollY > 24);
-
-      if (pathname === "/") {
-        const projectsEl = document.getElementById("projects");
-        if (projectsEl) {
-          const rect = projectsEl.getBoundingClientRect();
-          if (rect.top <= 160 && rect.bottom > 160) {
-            setHomeSection("projects");
-            return;
-          }
-        }
-        setHomeSection(window.location.hash === "#projects" ? "projects" : "home");
-      }
     };
 
     updateHeaderState();
     window.addEventListener("scroll", updateHeaderState, { passive: true });
-    window.addEventListener("hashchange", updateHeaderState);
-    return () => {
-      window.removeEventListener("scroll", updateHeaderState);
-      window.removeEventListener("hashchange", updateHeaderState);
-    };
-  }, [pathname]);
+    return () => window.removeEventListener("scroll", updateHeaderState);
+  }, []);
 
+  const isHomeActive = pathname === "/";
   const isAboutActive = pathname === "/about" || pathname.startsWith("/about/");
   const isServicesActive = pathname === "/services" || pathname.startsWith("/services/");
+  const isProjectsActive = pathname === "/projects" || pathname.startsWith("/projects/");
   const isContactActive = pathname === "/contact" || pathname.startsWith("/contact/");
-  const isProjectsActive =
-    pathname === "/projects" ||
-    pathname.startsWith("/projects/") ||
-    (pathname === "/" && homeSection === "projects");
-  const isHomeActive = pathname === "/" && !isProjectsActive;
 
   return (
     <header
@@ -84,10 +64,7 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
             aria-current={isHomeActive ? "page" : undefined}
             className={isHomeActive ? "is-active" : undefined}
             href="/"
-            onClick={() => {
-              setHomeSection("home");
-              setIsMenuOpen(false);
-            }}
+            onClick={() => setIsMenuOpen(false)}
           >
             Home
           </Link>
@@ -108,18 +85,10 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
             Services
           </Link>
           <Link
-            aria-current={
-              pathname === "/projects" || pathname.startsWith("/projects/")
-                ? "page"
-                : isProjectsActive
-                  ? "location"
-                  : undefined
-            }
+            aria-current={isProjectsActive ? "page" : undefined}
             className={isProjectsActive ? "is-active" : undefined}
             href="/projects"
-            onClick={() => {
-              setIsMenuOpen(false);
-            }}
+            onClick={() => setIsMenuOpen(false)}
           >
             Projects
           </Link>

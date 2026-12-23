@@ -173,7 +173,6 @@ export function Projects() {
               <div className="projects-action-row">
                 <Link href={`/projects/${currentProject.id}`} className="projects-case-study-btn">
                   <span>View project details</span>
-                  <span className="btn-arrow" aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
