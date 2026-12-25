@@ -2173,10 +2173,11 @@ a {
   line-height: 1.08;
 }
 
-.service-page-contact__link {
+.service-page-contact__btn {
   flex: 0 0 auto;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
-  padding-bottom: 8px;
+  background: #ffffff;
+  color: var(--accent-strong);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.16);
 }
 
 /* FAQ Section */
