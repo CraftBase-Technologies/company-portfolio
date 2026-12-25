@@ -1923,6 +1923,14 @@ a {
 .service-catalog__heading {
   max-width: 680px;
   margin-bottom: 64px;
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.service-catalog__heading.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .service-catalog__heading .eyebrow {
@@ -1958,6 +1966,14 @@ a {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1), transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.service-showcase-row.is-visible .service-showcase-left {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .service-showcase-eyebrow-wrap {
@@ -2064,6 +2080,16 @@ a {
   border-radius: 18px;
   background: #ffffff;
   box-shadow: 0 12px 32px -12px rgba(23, 24, 21, 0.06);
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.12s,
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
+}
+
+.service-showcase-row.is-visible .service-showcase-card {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .service-showcase-card__label {
@@ -4386,6 +4412,14 @@ a.contact-info-card:hover {
 
   .contact-status-dot {
     animation: none;
+  }
+
+  .service-catalog__heading,
+  .service-showcase-left,
+  .service-showcase-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
   .hero-avatar,

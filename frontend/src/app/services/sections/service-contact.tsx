@@ -9,7 +9,7 @@ export function ServiceContact() {
           <h2>Let&apos;s make something meaningful.</h2>
         </div>
         <Link className="service-page-contact__link" href="/contact">
-          Talk to our team <span aria-hidden="true">↗</span>
+          Talk to our team
         </Link>
       </div>
     </section>

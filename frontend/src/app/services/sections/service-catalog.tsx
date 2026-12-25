@@ -1,8 +1,51 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { services } from "@/data/services";
 
 export function ServiceCatalog() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const container = sectionRef.current;
+    if (!container) return;
+
+    const targets = container.querySelectorAll<HTMLElement>(
+      ".service-catalog__heading, .service-showcase-row"
+    );
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion || typeof IntersectionObserver === "undefined") {
+      targets.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.14,
+        rootMargin: "0px 0px -40px 0px",
+      }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section aria-labelledby="service-catalog-heading" className="service-catalog">
+    <section
+      ref={sectionRef}
+      aria-labelledby="service-catalog-heading"
+      className="service-catalog"
+    >
       <div className="container">
         <header className="service-catalog__heading">
           <p className="eyebrow">What we do</p>
