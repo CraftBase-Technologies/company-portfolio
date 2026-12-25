@@ -5,6 +5,11 @@ export const metadata: Metadata = {
   title: "CraftBase Technologies",
   description:
     "An independent creative studio building thoughtful digital experiences and brands.",
+  icons: {
+    icon: "/images/favicon__logo.png",
+    shortcut: "/images/favicon__logo.png",
+    apple: "/images/favicon__logo.png",
+  },
 };
 
 export default function RootLayout({

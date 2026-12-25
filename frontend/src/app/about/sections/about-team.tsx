@@ -2,12 +2,12 @@ import Image from "next/image";
 
 const teamMembers = [
   {
-    name: "Kabir Hussain",
+    name: "Hasanur Rahman Kabir",
     role: "Founder",
     imageSrc: "/images/kabir_hossain.png",
   },
   {
-    name: "Porosh Hossain",
+    name: "Rakib Hossain Porosh",
     role: "Co-Founder",
     imageSrc: "/images/porosh_islam.png",
   },
