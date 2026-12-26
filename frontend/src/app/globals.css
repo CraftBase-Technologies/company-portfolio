@@ -3109,11 +3109,65 @@ a {
 
 .about-page-intro__wave-svg {
   position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 100%;
+  bottom: -6px;
+  left: -8%;
+  width: 116%;
   height: clamp(190px, 28vw, 320px);
   display: block;
+}
+
+.about-page-intro__wave-svg path {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.about-page-intro__wave-svg path:nth-of-type(1) {
+  animation: introWaveDrift1 11s ease-in-out infinite alternate;
+}
+
+.about-page-intro__wave-svg path:nth-of-type(2) {
+  animation: introWaveDrift2 14s ease-in-out infinite alternate;
+}
+
+.about-page-intro__wave-svg path:nth-of-type(3) {
+  animation: introWaveDrift3 9s ease-in-out infinite alternate;
+}
+
+@keyframes introWaveDrift1 {
+  0% {
+    transform: translate3d(-2.5%, 0, 0) scaleY(1);
+  }
+  50% {
+    transform: translate3d(1.5%, -8px, 0) scaleY(1.06);
+  }
+  100% {
+    transform: translate3d(3%, 4px, 0) scaleY(0.96);
+  }
+}
+
+@keyframes introWaveDrift2 {
+  0% {
+    transform: translate3d(2.5%, 2px, 0) scaleY(0.98);
+  }
+  50% {
+    transform: translate3d(-2%, -10px, 0) scaleY(1.08);
+  }
+  100% {
+    transform: translate3d(-3%, 4px, 0) scaleY(1.02);
+  }
+}
+
+@keyframes introWaveDrift3 {
+  0% {
+    transform: translate3d(-1.8%, 0, 0) scaleY(1);
+  }
+  50% {
+    transform: translate3d(2.2%, -6px, 0) scaleY(1.1);
+  }
+  100% {
+    transform: translate3d(0.5%, 2px, 0) scaleY(0.96);
+  }
 }
 
 .about-page-intro .eyebrow,
@@ -4770,8 +4824,10 @@ a.contact-info-card:hover {
     animation: none;
   }
 
-  .contact-status-dot {
+  .contact-status-dot,
+  .about-page-intro__wave-svg path {
     animation: none;
+    will-change: auto;
   }
 
   .service-catalog__heading,
