@@ -23,6 +23,7 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
   const isHomeActive = pathname === "/";
   const isAboutActive = pathname === "/about" || pathname.startsWith("/about/");
   const isServicesActive = pathname === "/services" || pathname.startsWith("/services/");
+  const isWorkflowActive = pathname === "/workflow" || pathname.startsWith("/workflow/");
   const isProjectsActive = pathname === "/projects" || pathname.startsWith("/projects/");
   const isContactActive = pathname === "/contact" || pathname.startsWith("/contact/");
 
@@ -83,6 +84,14 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
             onClick={() => setIsMenuOpen(false)}
           >
             Services
+          </Link>
+          <Link
+            aria-current={isWorkflowActive ? "page" : undefined}
+            className={isWorkflowActive ? "is-active" : undefined}
+            href="/workflow"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Workflow
           </Link>
           <Link
             aria-current={isProjectsActive ? "page" : undefined}

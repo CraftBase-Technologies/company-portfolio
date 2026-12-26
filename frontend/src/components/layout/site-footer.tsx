@@ -66,9 +66,10 @@ export function SiteFooter() {
 
           <nav aria-label="Company" className="footer-column">
             <h2>Company</h2>
-            <Link href="/#about">About us</Link>
+            <Link href="/about">About us</Link>
             <Link href="/services">Services</Link>
-            <Link href="/#projects">Our work</Link>
+            <Link href="/workflow">Workflow</Link>
+            <Link href="/projects">Our work</Link>
           </nav>
 
           <nav aria-label="Support" className="footer-column">
