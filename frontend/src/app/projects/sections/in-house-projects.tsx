@@ -208,7 +208,6 @@ export function InHouseProjects() {
                     }}
                   >
                     <span>{project.displayUrl}</span>
-                    <span aria-hidden="true">↗</span>
                   </a>
                 </article>
               );

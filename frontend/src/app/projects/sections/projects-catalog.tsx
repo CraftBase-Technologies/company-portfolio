@@ -82,8 +82,7 @@ export function ProjectsCatalog() {
 
                 <div className="projects-catalog-card__actions">
                   <Link href={`/projects/${project.id}`} className="projects-case-study-btn">
-                    <span>View project</span>
-                    <span className="btn-arrow" aria-hidden="true">→</span>
+                    <span>View project</span>             
                   </Link>
                   <a
                     href={project.liveUrl}
@@ -92,7 +91,6 @@ export function ProjectsCatalog() {
                     className="project-browser-url-link"
                   >
                     <span>{project.displayUrl}</span>
-                    <span className="url-arrow" aria-hidden="true">↗</span>
                   </a>
                 </div>
               </div>
