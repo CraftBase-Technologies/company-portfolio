@@ -38,7 +38,7 @@ const AUTO_ADVANCE_MS = 3800;
 
 export function ClientReviews() {
   // Render 3 copies so both left and right sides stay populated while scrolling left seamlessly
-  const [activeIndex, setActiveIndex] = useState(TOTAL_REVIEWS);
+  const [activeIndex, setActiveIndex] = useState<number>(TOTAL_REVIEWS);
   const [isJumping, setIsJumping] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -92,6 +92,16 @@ export function ClientReviews() {
     }
   };
 
+  const handlePrev = () => {
+    if (isJumping) return;
+    setActiveIndex((prev) => (prev <= 1 ? prev : prev - 1));
+  };
+
+  const handleNext = () => {
+    if (isJumping) return;
+    setActiveIndex((prev) => (prev >= TOTAL_REVIEWS * 2 ? prev : prev + 1));
+  };
+
   const trackStyle = {
     "--active-index": activeIndex,
   } as React.CSSProperties;
@@ -106,6 +116,27 @@ export function ClientReviews() {
       </div>
 
       <div className="client-reviews-viewport">
+        <div className="inhouse-scroll-buttons" role="group" aria-label="Client review slide controls">
+          <button
+            type="button"
+            className="projects-scroll-btn client-reviews-scroll-btn"
+            onClick={handlePrev}
+            aria-label="Previous review"
+            title="Previous review"
+          >
+            &lt;
+          </button>
+          <button
+            type="button"
+            className="projects-scroll-btn client-reviews-scroll-btn"
+            onClick={handleNext}
+            aria-label="Next review"
+            title="Next review"
+          >
+            &gt;
+          </button>
+        </div>
+
         <div
           ref={trackRef}
           className={`client-reviews-track${isJumping ? " is-jumping" : ""}`}

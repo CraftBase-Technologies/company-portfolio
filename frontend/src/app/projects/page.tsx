@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { InHouseProjects } from "./sections/in-house-projects";
 import { ProjectsCatalog } from "./sections/projects-catalog";
 import { ProjectsCTA } from "./sections/projects-cta";
 import { ProjectsIntro } from "./sections/projects-intro";
@@ -18,6 +19,7 @@ export default function ProjectsPage() {
       <main>
         <ProjectsIntro />
         <ProjectsCatalog />
+        <InHouseProjects />
         <ProjectsCTA />
       </main>
       <SiteFooter />
