@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 export function ProjectsIntro() {
   return (
     <section className="service-page-intro about-page-intro">
@@ -28,6 +26,10 @@ export function ProjectsIntro() {
             d="M0,256 C280,310 540,176 840,224 C1120,268 1290,188 1440,204 L1440,360 L0,360 Z"
             fill="url(#projectsWaveGrad2)"
           />
+          <path
+            d="M0,312 C320,258 640,336 980,292 C1190,265 1330,282 1440,298 L1440,360 L0,360 Z"
+            fill="rgba(255, 255, 255, 0.08)"
+          />
         </svg>
       </div>
 
@@ -40,17 +42,8 @@ export function ProjectsIntro() {
         </h1>
         <p className="service-page-intro__copy">
           Explore live products, marketplaces, commerce platforms, and enterprise
-          tools engineered with CraftBase Technologies. Select any project below
-          to dive into details or navigate directly to the next build.
+          tools engineered with CraftBase Technologies.
         </p>
-        <div className="projects-page-intro__links">
-          <a className="service-page-link" href="#projects-catalog">
-            Browse all projects <span aria-hidden="true">↓</span>
-          </a>
-          <Link className="service-page-link projects-page-intro__home-link" href="/#projects">
-            Back to home showcase <span aria-hidden="true">↗</span>
-          </Link>
-        </div>
       </div>
     </section>
   );

@@ -46,23 +46,6 @@ export function ProjectsCatalog() {
           </div>
         </div>
 
-        {/* Quick Project Jump Strip connecting all projects directly */}
-        <nav className="projects-quick-nav" aria-label="Direct project links">
-          <span className="projects-quick-nav__label">Jump to project:</span>
-          <div className="projects-quick-nav__links">
-            {projects.map((project) => (
-              <Link
-                key={project.id}
-                href={`/projects/${project.id}`}
-                className="projects-quick-nav__pill"
-              >
-                <span>{project.name}</span>
-                <span aria-hidden="true">→</span>
-              </Link>
-            ))}
-          </div>
-        </nav>
-
         {/* Connected Project Cards Grid */}
         <div className="projects-catalog-grid">
           {filteredProjects.map((project) => (
